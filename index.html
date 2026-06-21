@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sagar Yadav — Electronics & Software Engineer</title>
+<meta name="description" content="Sagar Yadav — ECE undergrad at NIT Arunachal Pradesh. Builds backend systems, AI agents, and embedded hardware." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #09090b;
+    --bg-card: #131316;
+    --line: #232328;
+    --indigo: #818cf8;
+    --emerald: #34d399;
+    --text-dim: #9999a3;
+  }
+  *{scroll-behavior:smooth;}
+  body{background:var(--bg); font-family:'Inter',sans-serif; color:#e4e4e7;}
+  .font-display{font-family:'Space Grotesk',sans-serif;}
+  .font-mono{font-family:'JetBrains Mono',monospace;}
+
+  /* circuit trace divider */
+  .trace{position:relative; height:1px; background:var(--line); overflow:visible;}
+  .trace::before{
+    content:''; position:absolute; left:0; top:-2px; width:6px; height:6px;
+    border-radius:50%; background:var(--indigo); box-shadow:0 0 8px var(--indigo);
+  }
+  .trace::after{
+    content:''; position:absolute; right:0; top:-2px; width:6px; height:6px;
+    border-radius:50%; background:var(--emerald); box-shadow:0 0 8px var(--emerald);
+  }
+
+  .node-dot{width:5px;height:5px;border-radius:50%;background:var(--indigo);display:inline-block;}
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .card:hover{ border-color:#3f3f47; transform:translateY(-2px); }
+
+  .glow-text{ text-shadow: 0 0 30px rgba(129,140,248,.25); }
+
+  .nav-link{ position:relative; color:var(--text-dim); }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-4px; width:0%; height:1px;
+    background:var(--emerald); transition:width .25s ease;
+  }
+  .nav-link:hover{ color:#e4e4e7; }
+  .nav-link:hover::after{ width:100%; }
+
+  .stat{ font-family:'JetBrains Mono',monospace; color:var(--emerald); }
+
+  ::selection{ background:#818cf8; color:#09090b; }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .pcb-bg{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--emerald); outline-offset: 3px;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#09090b]/80 border-b border-[var(--line)]">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display font-semibold text-lg tracking-tight">
+      SY<span class="text-[var(--indigo)]">.</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-mono">
+      <a href="#about" class="nav-link">about</a>
+      <a href="#skills" class="nav-link">skills</a>
+      <a href="#experience" class="nav-link">experience</a>
+      <a href="#projects" class="nav-link">projects</a>
+      <a href="#leadership" class="nav-link">leadership</a>
+      <a href="#contact" class="nav-link">contact</a>
+    </div>
+    <a href="resume V_B.pdf" id="resumeBtnTop" class="text-sm font-mono px-4 py-1.5 border border-[var(--line)] rounded-full hover:border-[var(--emerald)] hover:text-[var(--emerald)] transition-colors">
+      resume ↓
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative pt-40 pb-28 px-6 overflow-hidden">
+  <div class="absolute inset-0 pcb-bg pointer-events-none"></div>
+  <div class="max-w-6xl mx-auto relative">
+    <p class="font-mono text-sm text-[var(--emerald)] mb-5 flex items-center gap-2">
+      <span class="node-dot"></span> EC23B019 — NIT Arunachal Pradesh
+    </p>
+    <h1 class="font-display glow-text text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.05] max-w-4xl">
+      Sagar Yadav 
+      <!-- <span class="block text-[var(--text-dim)]">from circuit boards to backend APIs.</span> -->
+    </h1>
+    <p class="mt-7 max-w-2xl text-lg text-[var(--text-dim)] leading-relaxed">
+      Electronics & Communication Engineering undergrad who spent a JPMorgan internship in Kafka and Spring Boot,
+      an ONGC internship shipping an AI chatbot, and weekends wiring gesture-controlled robots. Comfortable
+      moving between a breadboard and a REST API.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-4 items-center">
+      <a href="resume V_B.pdf" id="resumeBtn" class="inline-flex items-center gap-2 bg-[var(--indigo)] text-[#09090b] font-mono text-sm font-medium px-5 py-3 rounded-md hover:bg-[#a5b4fc] transition-colors">
+        Download Resume
+      </a>
+      <a href="https://www.linkedin.com/in/sagar-yadav-43b561325/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-[var(--line)] font-mono text-sm px-5 py-3 rounded-md hover:border-[var(--emerald)] hover:text-[var(--emerald)] transition-colors">
+        LinkedIn ↗
+      </a>
+      <a href="https://github.com/Sagar9829/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-[var(--line)] font-mono text-sm px-5 py-3 rounded-md hover:border-[var(--emerald)] hover:text-[var(--emerald)] transition-colors">
+        GitHub ↗
+      </a>
+    </div>
+
+    <div class="mt-16 grid grid-cols-3 max-w-xl gap-px bg-[var(--line)] border border-[var(--line)] rounded-lg overflow-hidden">
+      <div class="bg-[var(--bg)] p-5">
+        <p class="stat text-2xl">40%</p>
+        <p class="text-xs text-[var(--text-dim)] mt-1">faster RAG response time</p>
+      </div>
+      <div class="bg-[var(--bg)] p-5">
+        <p class="stat text-2xl">30%</p>
+        <p class="text-xs text-[var(--text-dim)] mt-1">data processing gain, ONGC</p>
+      </div>
+      <div class="bg-[var(--bg)] p-5">
+        <p class="stat text-2xl">25%</p>
+        <p class="text-xs text-[var(--text-dim)] mt-1">engagement lift, e-commerce site</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trace max-w-6xl mx-auto"></div>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <p class="font-mono text-xs text-[var(--indigo)] mb-3">01 — ABOUT</p>
+      <h2 class="font-display text-3xl font-semibold">Background</h2>
+    </div>
+    <div class="md:col-span-8 text-[var(--text-dim)] text-lg leading-relaxed space-y-5">
+      <p>
+        I'm an ECE undergrad at NIT Arunachal Pradesh, but most of my working hours go into software —
+        backend services, AI agent pipelines, and the occasional Arduino build that brings the hardware
+        side back in. That dual footing shows up in how I work: I think about latency and signal integrity
+        the same way I think about API response times.
+      </p>
+      <p>
+        Recent stretches include a remote JPMorgan Chase internship building Spring Boot services around
+        Kafka, an ONGC internship where I shipped an AI-powered Shopify chatbot end to end, and freelance
+        work designing e-commerce storefronts with measurable engagement gains. Outside of internships,
+        I lead SUNIT's west zone and help run NIT AP's tech fest.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="trace max-w-6xl mx-auto"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <p class="font-mono text-xs text-[var(--indigo)] mb-3">02 — SKILLS</p>
+  <h2 class="font-display text-3xl font-semibold mb-12">Technical toolkit</h2>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="card rounded-lg p-6">
+      <h3 class="font-mono text-sm text-[var(--emerald)] mb-4">LANGUAGES</h3>
+      <ul class="space-y-2 text-sm text-[var(--text-dim)]">
+        <li>Python</li><li>Java</li><li>Data Structures</li><li>OOPs</li>
+      </ul>
+    </div>
+    <div class="card rounded-lg p-6">
+      <h3 class="font-mono text-sm text-[var(--emerald)] mb-4">BACKEND / DB</h3>
+      <ul class="space-y-2 text-sm text-[var(--text-dim)]">
+        <li>Node.js · Express.js</li><li>FastAPI</li><li>MySQL · MongoDB</li><li>Spring Boot · JPA</li>
+      </ul>
+    </div>
+    <div class="card rounded-lg p-6">
+      <h3 class="font-mono text-sm text-[var(--emerald)] mb-4">FRONTEND / WEB</h3>
+      <ul class="space-y-2 text-sm text-[var(--text-dim)]">
+        <li>HTML · CSS</li><li>React.js</li><li>REST APIs</li><li>Shopify</li>
+      </ul>
+    </div>
+    <div class="card rounded-lg p-6">
+      <h3 class="font-mono text-sm text-[var(--emerald)] mb-4">AI / ML</h3>
+      <ul class="space-y-2 text-sm text-[var(--text-dim)]">
+        <li>LangChain · LangGraph</li><li>RAG Pipelines</li><li>AI Agents</li><li>Pandas · NumPy · OpenCV</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="trace max-w-6xl mx-auto"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <p class="font-mono text-xs text-[var(--indigo)] mb-3">03 — EXPERIENCE</p>
+  <h2 class="font-display text-3xl font-semibold mb-12">Where I've worked</h2>
+
+  <div class="space-y-6">
+    <div class="card rounded-lg p-7 grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-3">
+        <h3 class="font-display text-xl font-semibold">JPMorgan Chase & Co.</h3>
+        <p class="font-mono text-xs text-[var(--text-dim)] mt-1">Virtual · Jan – Feb 2026</p>
+      </div>
+      <div class="md:col-span-9">
+        <p class="text-[var(--text-dim)] leading-relaxed">
+          Worked on project setup, Kafka-based message consumption, H2 database integration, and REST API
+          development using Spring Boot.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Java</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Spring Boot</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Kafka</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Microservices</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rounded-lg p-7 grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-3">
+        <h3 class="font-display text-xl font-semibold">ONGC Ltd.</h3>
+        <p class="font-mono text-xs text-[var(--text-dim)] mt-1">Vadodara · Jun – Jul 2025</p>
+      </div>
+      <div class="md:col-span-9">
+        <p class="text-[var(--text-dim)] leading-relaxed">
+          Built an AI-powered Shopify chatbot to enhance customer support and gained hands-on exposure to
+          industrial IT systems, improving data processing efficiency by
+          <span class="stat">30%</span>.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">NLP Basics</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Shopify API</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">REST APIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rounded-lg p-7 grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-3">
+        <h3 class="font-display text-xl font-semibold">AGN Hub Tech & IT Sol</h3>
+        <p class="font-mono text-xs text-[var(--text-dim)] mt-1">Jaipur · Dec 2024 – Jan 2025</p>
+      </div>
+      <div class="md:col-span-9">
+        <p class="text-[var(--text-dim)] leading-relaxed">
+          Built a responsive e-commerce site with React.js and Bootstrap, lifting user engagement by
+          <span class="stat">25%</span>. Ran digital marketing through Shopify and Meta Ads alongside the build.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">React.js</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Shopify</span>
+          <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Meta Ads</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trace max-w-6xl mx-auto"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <p class="font-mono text-xs text-[var(--indigo)] mb-3">04 — PROJECTS</p>
+  <h2 class="font-display text-3xl font-semibold mb-12">Things I've built</h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="card rounded-lg p-6 flex flex-col">
+      <h3 class="font-display text-lg font-semibold mb-2">AI Multi-Agent Chatbot</h3>
+      <p class="text-sm text-[var(--text-dim)] flex-1 leading-relaxed">
+        Context-aware chatbot using LangChain and LangGraph with RAG, served through FastAPI with
+        document retrieval and task-specific agents — response efficiency up <span class="stat">40%</span>.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4 mb-4">
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">LangChain</span>
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">LangGraph</span>
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">FastAPI</span>
+      </div>
+      <a href="#" class="font-mono text-xs text-[var(--emerald)] hover:underline">View on GitHub ↗</a>
+    </div>
+
+    <div class="card rounded-lg p-6 flex flex-col">
+      <h3 class="font-display text-lg font-semibold mb-2">SagarBot</h3>
+      <p class="text-sm text-[var(--text-dim)] flex-1 leading-relaxed">
+        AI-powered Shopify chatbot built at ONGC, automating customer support and lifting
+        conversion rate by <span class="stat">15%</span>.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4 mb-4">
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Shopify API</span>
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">NLP</span>
+      </div>
+      <a href="#" class="font-mono text-xs text-[var(--emerald)] hover:underline">View on GitHub ↗</a>
+    </div>
+
+    <div class="card rounded-lg p-6 flex flex-col">
+      <h3 class="font-display text-lg font-semibold mb-2">Gesture Control Robot</h3>
+      <p class="text-sm text-[var(--text-dim)] flex-1 leading-relaxed">
+        Hand-gesture-driven robot built on Arduino with HT12E/HT12D encoders, an RX-TX pair,
+        accelerometer, and motor driver for real-time motion control.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-4 mb-4">
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Arduino</span>
+        <span class="font-mono text-xs px-2 py-1 border border-[var(--line)] rounded">Embedded</span>
+      </div>
+      <a href="#" class="font-mono text-xs text-[var(--emerald)] hover:underline">View on GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="trace max-w-6xl mx-auto"></div>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <p class="font-mono text-xs text-[var(--indigo)] mb-3">05 — LEADERSHIP</p>
+  <h2 class="font-display text-3xl font-semibold mb-12">Outside the codebase</h2>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="card rounded-lg p-6">
+      <h3 class="font-display text-lg font-semibold">President, West Zone — SUNIT</h3>
+      <p class="text-sm text-[var(--text-dim)] mt-2 leading-relaxed">
+        Leading west zone operations for NIT AP's student body, coordinating across teams and events.
+      </p>
+    </div>
+    <div class="card rounded-lg p-6">
+      <h3 class="font-display text-lg font-semibold">Event Coordinator — Tech Fest, NIT AP</h3>
+      <p class="text-sm text-[var(--text-dim)] mt-2 leading-relaxed">
+        Organized technical events and logistics for the institute's flagship tech fest.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-10">
+    <h3 class="font-mono text-xs text-[var(--emerald)] mb-4">CERTIFICATIONS</h3>
+    <div class="flex flex-wrap gap-3">
+      <span class="text-sm px-3 py-2 border border-[var(--line)] rounded-md">Microsoft Azure AI Essentials</span>
+      <span class="text-sm px-3 py-2 border border-[var(--line)] rounded-md">Cybersecurity Job Simulation — Forage</span>
+      <span class="text-sm px-3 py-2 border border-[var(--line)] rounded-md">Data Visualization — Forage</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact" class="border-t border-[var(--line)] mt-10">
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="font-display text-3xl font-semibold mb-3">Let's talk.</h2>
+        <p class="text-[var(--text-dim)] max-w-sm leading-relaxed">
+          Open to backend, AI-systems, and embedded engineering roles. Reach out directly or find me on
+          the usual platforms.
+        </p>
+      </div>
+      <div class="font-mono text-sm space-y-3 md:text-right">
+        <p><a href="mailto:sagarcs448@gmail.com" class="hover:text-[var(--emerald)] transition-colors">sagarcs448@gmail.com</a></p>
+        <p><a href="tel:+917630075749" class="hover:text-[var(--emerald)] transition-colors">+91 76300 75749</a></p>
+        <p><a href="https://www.linkedin.com/in/sagar-yadav-43b561325/" target="_blank" rel="noopener" class="hover:text-[var(--emerald)] transition-colors">LinkedIn ↗</a></p>
+        <p><a href="https://github.com/Sagar9829/" target="_blank" rel="noopener" class="hover:text-[var(--emerald)] transition-colors">GitHub ↗</a></p>
+      </div>
+    </div>
+    <div class="trace mt-12 mb-6"></div>
+    <p class="font-mono text-xs text-[var(--text-dim)]">© 2026 Sagar Yadav · Built with HTML & Tailwind</p>
+  </div>
+</footer>
+
+<script>
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
